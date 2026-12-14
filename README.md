@@ -21,6 +21,6 @@ In the repository settings, open **Pages**, select **Deploy from a branch**, cho
 - Switch between customer and café-admin dashboards; shared demo state persists locally.
 - Member barcode, customer profile, mock account flows, café menu/POS, play credits, hourly table rental, venue map and favorites.
 - Matchmaking, match monitoring, tournament setup, reward inventory and leaderboard.
-- Chess move geometry, five-in-a-row win detection, AI alert simulation, voice countdown, optional camera access and saved match history.
+- Chess and xiangqi piece movement, five-in-a-row win detection, AI alert simulation, voice countdown, optional camera access and saved match history.
 
-All checkout, accounts, camera monitoring, map locations and AI actions are simulations. No payment or personal data is sent to a server. The game demo is not a full tournament-grade chess rules engine.
+All checkout, accounts, camera monitoring, map locations and AI actions are simulations. No payment or personal data is sent to a server. Board play validates basic legal movement; it is not a tournament-grade rules engine and does not model every check, draw or special-move rule.
