@@ -45,7 +45,7 @@
       <section id="adminView" class="role-view admin-view">
         <div class="admin-top">
           <div><div class="brand"><div class="brand-mark">♞</div><div>CỜ PHÊ <em>XẢ CHESS</em><small>QUẢN LÝ QUÁN • CHI NHÁNH GÓC PHỐ</small></div></div></div>
-          <div><span class="pill">● Đang vận hành</span> <button class="soft-btn" id="adminSoundSettings">♫ Âm thanh</button> <button class="soft-btn" id="adminAccount">Tài khoản chủ quán</button></div>
+          <div><span class="pill">● Đang vận hành</span> <button class="primary-btn" id="manageMenu">🍽 Quản lý thực đơn</button> <button class="soft-btn" id="adminSoundSettings">♫ Âm thanh</button> <button class="soft-btn" id="adminAccount">Tài khoản chủ quán</button></div>
         </div>
         <div class="admin-layout">
           <div class="admin-column">
@@ -56,7 +56,7 @@
               <button class="primary-btn full" id="posPay">Xác nhận thanh toán</button>
               <p class="small muted" style="margin:10px 0 0">Lượt chơi tự cộng vào ví khách sau khi thanh toán.</p>
             </section>
-            <section class="panel">
+            <section class="panel" id="adminMenuPanel">
               <div class="panel-head"><h2>🍽 Quản lý thực đơn</h2><button class="text-link" id="newProduct">＋ Thêm món</button></div>
               <p class="small muted">Món thêm hoặc xóa tại đây sẽ cập nhật ngay menu khách và POS.</p>
               <div id="adminProducts"></div>
@@ -199,6 +199,7 @@
       if(b.id==="accountSubmit"){state.account=$("#accountEmail").value.trim();if(!state.account){toast("Vui lòng nhập email.",true);return;}closeModal();render();toast("Đăng nhập thành công (demo).");return;}
       if(b.id==="deleteAccount"){if(confirm("Xóa tài khoản demo và dữ liệu cục bộ?")){localStorage.removeItem(KEY);state=structuredClone(seed);render();toast("Đã xóa tài khoản demo.");}return;}
       if(b.id==="readyToggle")return;if(b.id==="mapNotify"){toast("Đã bật thông báo giả lập cho quán yêu thích.");return;}
+      if(b.id==="manageMenu"){const panel=$("#adminMenuPanel");if(panel){panel.scrollIntoView({behavior:"smooth",block:"start"});panel.style.boxShadow="0 0 0 4px #d9822b55, var(--shadow)";setTimeout(()=>panel.style.boxShadow="",1400);}return;}
       if(b.id==="adminAccount"){showModal("Tài khoản chủ quán",`<div class="field"><label>Email chủ quán</label><input id="adminEmail" type="email" placeholder="chuquan@cophe.vn"></div><div class="field"><label>Mật khẩu</label><input id="adminPass" type="password"></div><button class="primary-btn full" id="adminLogin">Đăng nhập / đăng ký chủ quán demo</button><button class="soft-btn full" style="margin-top:8px" id="adminLogout">Đăng xuất</button><button class="danger-btn full" style="margin-top:8px" id="adminDelete">Xóa tài khoản chủ quán</button>`);return;}
       if(b.id==="adminLogin"){if(!$("#adminEmail").value.trim()){toast("Nhập email chủ quán.",true);return;}state.adminAccount=$("#adminEmail").value.trim();closeModal();toast("Tài khoản chủ quán đã đăng nhập (demo).");return;}
       if(b.id==="adminLogout"){state.adminAccount=null;closeModal();toast("Đã đăng xuất chủ quán.");return;}
